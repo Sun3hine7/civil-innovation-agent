@@ -1,0 +1,18 @@
+{
+  "name": "civil-innovation-agent",
+  "version": "0.1.0",
+  "description": "A civil-engineering-focused innovation discovery agent for papers, patents, and research proposals.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check app.js"
+  },
+  "keywords": [
+    "civil-engineering",
+    "innovation-agent",
+    "patent",
+    "research",
+    "llm"
+  ],
+  "license": "MIT"
+}

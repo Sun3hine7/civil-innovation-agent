@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>土木工程创新点 Agent</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="agent">
+        <aside class="panel input-panel">
+          <div class="brand">
+            <p class="eyebrow">土木工程论文 / 专利创新挖掘</p>
+            <h1>土木工程创新点 Agent</h1>
+            <p class="subtle">面向结构、岩土、桥隧、道路、智慧建造、BIM、灾害防控、绿色建材等方向，输出可检索、可验证、可写入论文或专利交底书的候选创新点。</p>
+          </div>
+
+          <form id="agentForm">
+            <label>
+              项目名称
+              <input id="projectName" required placeholder="例如：面向既有桥梁疲劳损伤的多源监测与剩余寿命评估" />
+            </label>
+
+            <label>
+              项目基本概述
+              <textarea id="projectSummary" required rows="7" placeholder="写明土木对象、工程场景、病害/荷载/环境条件、拟采用方法、预期技术效果。信息越具体，创新点越可落地。"></textarea>
+            </label>
+
+            <label>
+              现有方案 / 规范 / 论文专利线索
+              <textarea id="priorArt" rows="4" placeholder="可选。列出传统检测方法、规范条文、已有模型、论文题名、专利公开号、常规工程做法。"></textarea>
+            </label>
+
+            <div class="grid-two">
+              <label>
+                土木方向
+                <select id="civilBranch">
+                  <option value="自动识别">自动识别</option>
+                  <option value="结构工程">结构工程</option>
+                  <option value="岩土工程">岩土工程</option>
+                  <option value="桥梁与隧道工程">桥梁与隧道工程</option>
+                  <option value="道路与交通基础设施">道路与交通基础设施</option>
+                  <option value="智慧建造与施工管理">智慧建造与施工管理</option>
+                  <option value="BIM / 数字孪生 / 运维">BIM / 数字孪生 / 运维</option>
+                  <option value="绿色建材与低碳结构">绿色建材与低碳结构</option>
+                  <option value="防灾减灾与韧性城市">防灾减灾与韧性城市</option>
+                </select>
+              </label>
+
+              <label>
+                项目阶段
+                <select id="projectStage">
+                  <option value="概念构思">概念构思</option>
+                  <option value="已有实验/仿真数据">已有实验/仿真数据</option>
+                  <option value="已有工程案例">已有工程案例</option>
+                  <option value="准备专利交底">准备专利交底</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid-two">
+              <label>
+                主要目标
+                <select id="goal">
+                  <option value="专利与论文兼顾">专利与论文兼顾</option>
+                  <option value="发明专利布局">发明专利布局</option>
+                  <option value="论文创新点">论文创新点</option>
+                  <option value="研发立项">研发立项</option>
+                </select>
+              </label>
+
+              <label>
+                严格程度
+                <select id="strictness">
+                  <option value="严格">严格</option>
+                  <option value="探索">探索</option>
+                  <option value="高严格">高严格</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              可用数据 / 试验 / 仿真条件
+              <textarea id="dataCondition" rows="3" placeholder="例如：加速度/应变监测、有限元模型、现场检测记录、冻融循环试验、UAV 图像、盾构参数、施工日志等。"></textarea>
+            </label>
+
+            <fieldset class="checks">
+              <legend>Agent 推理模块</legend>
+              <label><input type="checkbox" id="useContradiction" checked /> 土木工程技术矛盾与机理链</label>
+              <label><input type="checkbox" id="useClaimScoring" checked /> 专利新颖性 / 创造性评分</label>
+              <label><input type="checkbox" id="useEvidencePlan" checked /> 试验 / 仿真 / 工程验证方案</label>
+              <label><input type="checkbox" id="useSearchPlan" checked /> 土木查新检索式</label>
+            </fieldset>
+
+            <div class="run-row">
+              <button class="primary" type="submit">运行在线土木 Agent</button>
+              <button id="sampleBtn" type="button">示例</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="panel output-panel">
+          <div class="output-head">
+            <div>
+              <p class="eyebrow">在线 Agent 工作台</p>
+              <h2 id="resultTitle">等待运行</h2>
+            </div>
+            <div class="actions">
+              <button id="copyBtn" type="button">复制</button>
+              <button id="downloadBtn" type="button">下载</button>
+            </div>
+          </div>
+
+          <ol class="pipeline" id="pipeline">
+            <li data-step="decompose">土木要素拆解</li>
+            <li data-step="baseline">现有技术 / 规范基线</li>
+            <li data-step="ideate">创新候选生成</li>
+            <li data-step="score">工程可行性与专利性评分</li>
+            <li data-step="plan">查新 / 试验 / 权利要求建议</li>
+          </ol>
+
+          <div class="score-strip">
+            <span id="modeBadge">需要后端 API</span>
+            <span id="countBadge">0 个候选</span>
+            <span id="qualityBadge">未评分</span>
+          </div>
+
+          <div id="results" class="results empty">
+            <div class="empty-state">
+              <h3>这是土木工程在线创新点 Agent。</h3>
+              <p>请通过本地后端运行后使用。Agent 会基于土木工程对象、力学机理、规范约束、试验/仿真条件和专利性评分生成候选创新点。</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
